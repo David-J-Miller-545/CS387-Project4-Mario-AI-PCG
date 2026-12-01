@@ -24,5 +24,15 @@ The settings for our submitted levels generated to reproduce our generation:
 | Time limit per level                         | 20 s                                                                                                                               |
 | Seeding offsets                              | initializer seed, mutator choice is seed + 100, neighbor count is seed + 200, selector is seed + 300, mutator internals is seed + 400 |
 
+## How the generator works
+
+### Selection
+
+We use hill climbing. Each iteration makes 4 to 8 neighbors of the current level. Each neighbor gets one random mutation. The fitness scorer then scores them.
+
+`BestNeighborSelector` picks the neighbor with the highest score. Ties are broken at random with a seeded generator. If the best neighbor scores lower, we keep the current level. If it scores the same, we move to it. This keeps the search from getting stuck on flat spots.
+
+The loop stops after 30 iterations or 20 seconds. The last level is our output.
+
 
 
