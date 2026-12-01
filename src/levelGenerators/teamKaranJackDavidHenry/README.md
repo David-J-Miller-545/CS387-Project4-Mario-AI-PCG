@@ -26,6 +26,15 @@ The settings for our submitted levels generated to reproduce our generation:
 
 ## How the generator works
 
+### Initialization
+
+For the initializer, we created the LevelInitializer subclass SegementInitializer, which builds the starting level the search improves.
+Based on the searched-based PCG, we start from a complete design and improve it in pieces. It builds the whole 150x16 tile level from short column
+segements. The level creates a two row ground-floor and flat 8 column zones that hold the start and ending flag. The segements are 30% flat land, 
+15% gaps, 15% pipes, 10 % pyramids, and 15% blocks with 15% enemies. We built the initializer with the idea that every starting level is playable
+and can be reproduced. The placement of gaps, pyramids, pipes, etc are placed based on Marios capabilities to make them playable, while we set the 
+seed for each run to make sure that it can be reproduced. 
+
 ### Selection
 
 We use hill climbing. Each iteration makes 4 to 8 neighbors of the current level. Each neighbor gets one random mutation. The fitness scorer then scores them.
