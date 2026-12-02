@@ -55,5 +55,14 @@ We use hill climbing. Each iteration makes 4 to 8 neighbors of the current level
 
 The loop stops after 30 iterations or 20 seconds. The last level is our output.
 
+## Variation / Mutation
+
+One of the most important parts of our hill climbing approach is the function which mutates a level. The generation of a level's variants is what allows the **Scoring** and **Selection** to converge to an ideal procedurally generated level. In this specific project the variant generation was broken up into two separate parts. The first part is the `LevelVariantGenerator` which utilizes the second part which is the `LevelMutator`.
+
+The heart of how this project mutates levels is found inside the `LevelMutator` and its concrete implementations. The `LevelMutator` has one key function; `mutateLevel`, which takes a `MarioLevelModel` (which contains the current level) and modifies it in place. The goal is that after `mutateLevel` runs the level contained within the `MarioLevelModel` is different than it was initially. Most of the concrete implementations of the `LevelMutator` are variants of adding, moving, removing, or swapping entities such as enemies, pipes, and tiles. One distinct concrete implementation is the `RandomMutationMutator` which is initialized with a list of `LevelMutator`s. This is because the implementation of `mutateLevel` for that class selects a random mutator from the provided list and passes the `MarioLevelModel` to that mutator's `mutateLevel`.
+
+The orchestrator of the `LevelMutator` is the `LevelVariantGenerator`. In concept, it is passed one `LevelMutator` upon initialization which it then intended to be used inside of concrete implementations of its `generateVariants` function to return a list of `LevelCandidate`s (a data structure which contains the `MarioLevelModel` and some `double score`). The only current concrete implementation of the `LevelVariantGenerator` is the `RndCntVariantGenerator` whose constructor takes `minMutations` and/or `maxMutations` integers which define a range of how many neighbors should be generated as a result of `generateVariants`.
+
+The power of the current implementations of each the `LevelMutator` and the `LevelVariantGenerator` can prove to be very powerful. For instance can create a `LevelGenerator` with a `RndCntVariantGenerator` with a `RandomMutationMutator` which has a list of eligible `LevelMutator`s. This allows the `RndCntVariantGenerator` to create some number of neighbors of the same level all impacts each one with the possibility of having a different mutation.
 
 
